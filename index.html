@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Star Car Accessories - Ultra Catalog</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0b1f3a;
+    color: white;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    padding: 20px;
+    background: black;
+}
+
+/* FILTER */
+.filters {
+    text-align: center;
+    margin: 10px;
+}
+
+.filters button {
+    margin: 5px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    border: none;
+    background: #0072ff;
+    color: white;
+}
+
+/* GRID */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    padding: 15px;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 15px;
+    padding: 10px;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* BUTTON */
+.btn {
+    padding: 6px 10px;
+    border-radius: 20px;
+    border: none;
+    background: #00c6ff;
+    color: white;
+    cursor: pointer;
+}
+
+/* QTY */
+.qty {
+    display: flex;
+    justify-content: center;
+    margin: 5px;
+}
+
+.qty button {
+    margin: 0 5px;
+}
+
+/* CART */
+.cart {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: black;
+    padding: 10px;
+    text-align: center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+<h1>🚗 A Star Car Accessories</h1>
+<p>Select Products & Send Order</p>
+</div>
+
+<div class="filters">
+<button onclick="filter('all')">All</button>
+<button onclick="filter('audio')">Audio</button>
+<button onclick="filter('lights')">Lights</button>
+<button onclick="filter('interior')">Interior</button>
+</div>
+
+<div class="products">
+
+<!-- PRODUCT -->
+<div class="card audio">
+<img src="https://via.placeholder.com/200">
+<h4>Music System</h4>
+<div>₹5999</div>
+
+<div class="qty">
+<button onclick="changeQty('Music System',5999,-1)">-</button>
+<span id="Music System">0</span>
+<button onclick="changeQty('Music System',5999,1)">+</button>
+</div>
+
+</div>
+
+<div class="card lights">
+<img src="https://via.placeholder.com/200">
+<h4>LED Headlights</h4>
+<div>₹2200</div>
+
+<div class="qty">
+<button onclick="changeQty('LED Headlights',2200,-1)">-</button>
+<span id="LED Headlights">0</span>
+<button onclick="changeQty('LED Headlights',2200,1)">+</button>
+</div>
+
+</div>
+
+<div class="card interior">
+<img src="https://via.placeholder.com/200">
+<h4>Seat Cover</h4>
+<div>₹3500</div>
+
+<div class="qty">
+<button onclick="changeQty('Seat Cover',3500,-1)">-</button>
+<span id="Seat Cover">0</span>
+<button onclick="changeQty('Seat Cover',3500,1)">+</button>
+</div>
+
+</div>
+
+</div>
+
+<div class="cart">
+<div id="total">Total: ₹0</div>
+<button class="btn" onclick="send()">📲 Order on WhatsApp</button>
+</div>
+
+<script>
+
+let cart = {};
+let total = 0;
+
+function changeQty(name, price, val){
+    if(!cart[name]) cart[name] = 0;
+
+    cart[name] += val;
+    if(cart[name] < 0) cart[name] = 0;
+
+    document.getElementById(name).innerText = cart[name];
+
+    calculate();
+}
+
+function calculate(){
+    total = 0;
+    for(let item in cart){
+        if(cart[item] > 0){
+            let price = item.includes("Music") ? 5999 :
+                        item.includes("LED") ? 2200 : 3500;
+            total += price * cart[item];
+        }
+    }
+    document.getElementById("total").innerText = "Total: ₹" + total;
+}
+
+function send(){
+    let msg = "Order Details:%0A";
+    for(let item in cart){
+        if(cart[item] > 0){
+            msg += item + " x " + cart[item] + "%0A";
+        }
+    }
+    msg += "Total: ₹" + total;
+
+    window.open("https://wa.me/919304507341?text=" + msg);
+}
+
+function filter(cat){
+    let items = document.querySelectorAll('.card');
+    items.forEach(i=>{
+        if(cat == 'all'){
+            i.style.display = 'block';
+        } else {
+            i.style.display = i.classList.contains(cat) ? 'block' : 'none';
+        }
+    });
+}
+
+</script>
+
+</body>
+</html>
